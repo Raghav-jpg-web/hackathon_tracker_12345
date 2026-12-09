@@ -1,0 +1,109 @@
+[project]
+name = "hackathon-tracker"
+version = "0.1.0"
+description = "AI-assisted hackathon discovery, matching and deadline reminder platform"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+# -----------------------------------------------------------------------------
+# CORE DEPENDENCIES
+# Required for running the backend and foundational services
+# -----------------------------------------------------------------------------
+dependencies = [
+    # Core API & Server
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.1",
+    "httpx>=0.28.0",
+    # Database & Migrations
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14.0",
+    "psycopg[binary]>=3.2.3",
+    # Ingestion & Data Extraction
+    "beautifulsoup4>=4.12.3",
+    "lxml>=5.3.0",
+    "feedparser>=6.0.11",
+    "python-dateutil>=2.9.0",
+    "rapidfuzz>=3.10.1",
+    "tenacity>=9.0.0",
+    # Background Worker
+    "apscheduler>=3.10.4",
+]
+
+# -----------------------------------------------------------------------------
+# OPTIONAL EXTRAS
+# Feature-specific libraries installable as needed
+# -----------------------------------------------------------------------------
+[project.optional-dependencies]
+
+# Document processing & OCR (for posters, PDFs, scanned documents)
+document = [
+    "docling>=2.14.0",
+    "onnxruntime>=1.20.0",
+]
+
+# Browser automation (for JavaScript-rendered pages)
+browser = [
+    "playwright>=1.49.0",
+]
+
+# AI Provider integrations
+ai = [
+    "instructor>=1.7.0",
+    "openai>=1.57.0",
+]
+
+# Email notification integrations
+email = [
+    "resend>=2.4.0",
+]
+
+# -----------------------------------------------------------------------------
+# DEVELOPMENT DEPENDENCY GROUPS
+# Testing, linting, formatting, and static typing
+# -----------------------------------------------------------------------------
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+    "types-python-dateutil>=2.9.0",
+    "types-beautifulsoup4>=4.12.0",
+]
+
+# -----------------------------------------------------------------------------
+# BUILD CONFIGURATION
+# -----------------------------------------------------------------------------
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hackathon_tracker"]
+
+# -----------------------------------------------------------------------------
+# TOOL CONFIGURATIONS
+# -----------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "N"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
